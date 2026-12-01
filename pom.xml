@@ -64,11 +64,21 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.0.3</version>
+		</dependency>
 
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
+		</dependency>
+		<!-- Liquibase: миграции структуры БД -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-liquibase</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
@@ -98,14 +108,12 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
-
 			<!-- JaCoCo: измерение покрытия кода тестами -->
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
 				<version>${jacoco.version}</version>
 				<configuration>
-					<!-- Классы, которые не учитываются в покрытии -->
 					<excludes>
 						<exclude>com/example/student/StudentApplication.class</exclude>
 						<exclude>com/example/student/configuration/AppInitializer.class</exclude>
@@ -119,7 +127,7 @@
 							<goal>prepare-agent</goal>
 						</goals>
 					</execution>
-					<!-- 2. После тестов строит HTML-отчёт в target/site/jacoco -->
+					<!-- После тестов строит HTML-отчет в target/site/jacoco -->
 					<execution>
 						<id>report</id>
 						<phase>test</phase>
@@ -127,7 +135,7 @@
 							<goal>report</goal>
 						</goals>
 					</execution>
-					<!-- 3. На фазе verify проверяет, что покрытие строк не ниже 70% -->
+					<!-- На фазе verify проверяет что покрытие строк не ниже 70% -->
 					<execution>
 						<id>check</id>
 						<phase>verify</phase>

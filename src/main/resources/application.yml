@@ -7,7 +7,12 @@ spring:
   application:
     name: student
   jpa:
-    hibernate.ddl-auto: update
+    # Таблицы теперь создает Liquibase Hibernate только проверяет что они совпадают с @Entity
+    hibernate.ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: students_schema # где создавать наши таблицы
+    liquibase-schema: students_schema # где хранить служебные таблицы Liquibase
   datasource:
     url: jdbc:postgresql://localhost:5432/students_db
     username: postgres

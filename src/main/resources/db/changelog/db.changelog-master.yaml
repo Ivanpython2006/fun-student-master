@@ -1,0 +1,10 @@
+# Главный файл Liquibase: перечисляет все миграции по порядку
+# Новые изменения БД добавляются новым файлом в changes/ и строкой сюда
+# Уже примененные changeSet менять нельзя т.к. Liquibase проверяет их контрольную сумму
+databaseChangeLog:
+  - include:
+      file: changes/001-create-students.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-users.yaml
+      relativeToChangelogFile: true

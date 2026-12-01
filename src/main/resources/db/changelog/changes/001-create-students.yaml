@@ -1,0 +1,48 @@
+databaseChangeLog:
+
+  # Счетчик id для Student (@GeneratedValue(strategy = AUTO) -> Hibernate ждёт students_seq с шагом 50)
+  - changeSet:
+      id: 001-create-students-seq
+      author: ivan.surkov
+      preConditions:
+        - onFail: MARK_RAN # если последовательность уже есть (создал Hibernate раньше) - просто пометить выполненным
+        - not:
+            - sequenceExists:
+                sequenceName: students_seq
+      changes:
+        - createSequence:
+            sequenceName: students_seq
+            startValue: 1
+            incrementBy: 50
+
+  # Таблица студентов (model/Student.java)
+  - changeSet:
+      id: 001-create-students-table
+      author: ivan.surkov
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: students
+      changes:
+        - createTable:
+            tableName: students
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: surname
+                  type: VARCHAR(255)
+              - column:
+                  name: phone_number
+                  type: VARCHAR(255)
+              - column:
+                  name: email
+                  type: VARCHAR(255)
